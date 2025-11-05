@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Work_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
+import {Header} from "@/components/layout/Header";
+import {Footer} from "@/components/layout/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const workSans = Work_Sans({
+  variable: "--font-work-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceMono = Space_Mono({
+  variable: "--font-space-mono",
   subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -23,11 +26,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html lang="en" className="bg-[#2B2B2B] text-white">
+      <body className={`${workSans.variable} ${spaceMono.variable} bg-[#2B2B2B] text-white`}>
+      <div className="mx-auto w-full max-w-[375px] md:max-w-[834px] lg:max-w-[1280px]">
+          <Header />
+          {children}
+          <Footer />
+        </div>
       </body>
     </html>
   );
