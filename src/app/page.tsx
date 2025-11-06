@@ -1,84 +1,24 @@
 import Image from "next/image";
+import {Hero} from "@/components/hero/Hero";
+import {TrendingCollection} from "@/components/collection/TrendingCollection";
+import {TopCreators} from "@/components/creators/TopCreators";
+import {BrowseCategories} from "@/components/categories/BrowseCategories";
+import {DiscoverMoreNFTs} from "@/components/collection/DiscoverMoreNFTs";
+import {MagicMushrooms} from "@/components/collection/MagicMushrooms";
+import {HowItWorks} from "@/components/categories/HowItWorks";
+import {JoinOurWeeklyDigest} from "@/components/categories/JoinOurWeeklyDigest";
 
 export default function Home() {
   return (
     <div>
-      <article>
-        <div>
-          <h1>Discover digital art & Collect NFTs</h1>
-          <p>NFT marketplace UI created with Anima for Figma. Collect, buy and sell art from more than 20k NFT artists.</p>
-          <button>Get Started</button>
-          <div>
-            <ul>
-              <li>
-                <span>240k+</span>
-                <span>Total Sale</span>
-              </li>
-              <li>
-                <span>240k+</span>
-                <span>Total Sale</span>
-              </li>
-              <li>
-                <span>240k+</span>
-                <span>Total Sale</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div>image</div>
-      </article>
-
-      <article>
-        <div>
-          <h2>Trending Collection</h2>
-          <p>Checkout our weekly updated trending collection.</p>
-          <div>
-            <ul>
-              <li>
-                <div>
-                  <img src={"/"} alt={"img"}/>
-                  <div>list</div>
-                  <p>DSGN Animals</p>
-                  <span>author</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <img src={"/"} alt={"img"}/>
-                  <div>list</div>
-                  <p>DSGN Animals</p>
-                  <span>author</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <img src={"/"} alt={"img"}/>
-                  <div>list</div>
-                  <p>DSGN Animals</p>
-                  <span>author</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div>image</div>
-      </article>
-
-      <article>
-        <div>
-          <h2>Top creators</h2>
-          <p>Checkout Top Rated Creators on the NFT Marketplace</p>
-          <button>View Rankings</button>
-          <div>
-            <ul>
-              <li>Creator</li>
-              <li>Creator</li>
-              <li>Creator</li>
-            </ul>
-          </div>
-        </div>
-        <div>image</div>
-      </article>
+      <Hero />
+      <TrendingCollection />
+      <TopCreators />
+      <BrowseCategories />
+      <DiscoverMoreNFTs />
+      <MagicMushrooms />
+      <HowItWorks />
+      <JoinOurWeeklyDigest />
 
     </div>
   );

@@ -6,7 +6,7 @@ type ButtonVariant = "primary" | "secondary" | "tertiary";
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   filled?: boolean;
-  icon?: React.ReactNode; // ✅ FIX: ReactNode (accepts <User />)
+  icon?: React.ReactNode;
   text?: string;
 }
 

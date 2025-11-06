@@ -16,7 +16,7 @@ export const Header = () => {
   }
 
   return (
-    <header className="bg-[#2B2B2B] text-white py-4 text-body">
+    <header className="bg-[#2B2B2B] text-white py-4 px-10 text-body">
       <div className="container flex items-center justify-between max-w-[1280px] mx-auto w-full">
         <Link href="/" className="font-bold lg:w-[250px] flex items-center gap-2">
           <Storefront className="w-8 h-8"/>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Work_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
+import "react-multi-carousel/lib/styles.css";
 import {Header} from "@/components/layout/Header";
 import {Footer} from "@/components/layout/Footer";
 
@@ -28,11 +29,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="bg-[#2B2B2B] text-white">
       <body className={`${workSans.variable} ${spaceMono.variable} bg-[#2B2B2B] text-white`}>
+      <Header />
       <div className="mx-auto w-full max-w-[375px] md:max-w-[834px] lg:max-w-[1280px]">
-          <Header />
           {children}
-          <Footer />
         </div>
+      <Footer />
       </body>
     </html>
   );
