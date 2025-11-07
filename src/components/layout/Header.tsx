@@ -6,18 +6,24 @@ import User from "@/assets/icons/User.svg";
 import Link from "next/link";
 import {Button} from "@/components/ui/Button";
 import { Dropdown } from "@/components/ui/Dropdown";
+import {useRouter} from "next/navigation";
 
 export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const router = useRouter();
 
   const toggleMenu = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation(); // ⬅️ Prevent outside click handler from running
     setMenuOpen((prev) => !prev);
   }
 
+  const handleSignUp = () => {
+    router.push("/create-account-desktop");
+  };
+
   return (
-    <header className="bg-[#2B2B2B] text-white py-4 px-10 text-body">
-      <div className="container flex items-center justify-between max-w-[1280px] mx-auto w-full">
+    <header className="bg-[#2B2B2B] text-white py-4 text-body">
+      <div className="container flex items-center justify-between mx-auto w-full max-w-[375px] md:max-w-[834px] lg:max-w-[1280px]">
         <Link href="/" className="font-bold lg:w-[250px] flex items-center gap-2">
           <Storefront className="w-8 h-8"/>
           <span className="text-body lg:text-h5">NFT Marketplace</span>
@@ -42,7 +48,7 @@ export const Header = () => {
                 </Link>
               </li>
               <li>
-                <Button variant="secondary" filled text="Sign Up" icon={<User/>} />
+                <Button variant="secondary" filled text="Sign Up" icon={<User/>} onClick={handleSignUp} />
               </li>
             </ul>
           </nav>

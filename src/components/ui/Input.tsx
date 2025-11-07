@@ -14,12 +14,18 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             bg-[#2B2B2B]
             text-white
             placeholder-[#888]
+            border
+            border-[#3B3B3B]
+            focus:border-[#A259FF]
             focus:ring-[#A259FF]
           `
         : `
             bg-white
             text-black
             placeholder-[#6B6B6B]
+            border
+            border-[#E0E0E0]
+            focus:border-[#A259FF]
             focus:ring-[#A259FF]
           `;
 
@@ -38,7 +44,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             w-full
             rounded-full
             px-4 py-3 md:px-5 md:py-4
-            focus:outline-none focus:ring-2
+            focus:outline-none
+            focus:ring-2
             transition
             ${icon ? "pl-10" : ""}
             ${variantStyles}

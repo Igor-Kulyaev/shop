@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { InputWithButton } from "@/components/ui/InputWithButton";
 import YoutubeIcon from "@/assets/icons/YoutubeLogo.svg";
 import TwitterIcon from "@/assets/icons/TwitterLogo.svg";
@@ -15,7 +14,7 @@ export const Footer = () => {
           <div
             className="
           flex flex-col lg:flex-row justify-between gap-10
-          w-full mx-auto
+          w-full mx-auto max-w-[375px] md:max-w-[834px] lg:max-w-[1280px]
         "
           >
               {/* NFT Marketplace Section */}
