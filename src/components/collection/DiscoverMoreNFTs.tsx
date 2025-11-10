@@ -1,49 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import Carousel from "react-multi-carousel";
-
-import nft1 from "@/assets/collection/dog.png";
-import nft2 from "@/assets/collection/dog.png";
-import nft3 from "@/assets/collection/dog.png";
-import avatar from "@/assets/hero/avatar.png";
-import {NftCard} from "@/components/collection/NFTCard";
-
-const nfts = [
-  {
-    title: "Distant Galaxy",
-    creator: "MoonDancer",
-    price: "1.63 ETH",
-    highestBid: "0.33 wETH",
-    image: nft1,
-    avatar: avatar,
-  },
-  {
-    title: "Life On Edena",
-    creator: "NebulaKid",
-    price: "1.48 ETH",
-    highestBid: "0.28 wETH",
-    image: nft2,
-    avatar: avatar,
-  },
-  {
-    title: "Astrofiction",
-    creator: "SpaceOne",
-    price: "1.85 ETH",
-    highestBid: "0.40 wETH",
-    image: nft3,
-    avatar: avatar,
-  },
-  {
-    title: "Ocean Eyes",
-    creator: "DeepBlue",
-    price: "2.10 ETH",
-    highestBid: "0.45 wETH",
-    image: nft1,
-    avatar: avatar,
-  },
-];
+import { NftCard } from "@/components/collection/NFTCard";
+import { fetchNFTs } from "@/lib/fetchers"; // new fetcher function
 
 const responsive = {
   desktop: {
@@ -63,12 +24,34 @@ const responsive = {
 };
 
 export const DiscoverMoreNFTs = () => {
+  // Fetch NFTs from your mock server
+  const { data: nfts = [], isLoading, isError } = useQuery({
+    queryKey: ["nfts"],
+    queryFn: fetchNFTs,
+  });
+
+  if (isLoading)
+    return (
+      <section className="py-16 px-6 text-center text-[#CCC]">
+        Loading NFTs...
+      </section>
+    );
+
+  if (isError)
+    return (
+      <section className="py-16 px-6 text-center text-red-400">
+        Failed to load NFTs 😢
+      </section>
+    );
+
   return (
     <section className="py-16 px-6 md:px-12 lg:px-[115px] max-w-[1280px] mx-auto">
       {/* Header */}
       <div className="flex items-center justify-between mb-10">
         <div className="text-left">
-          <h2 className="text-h4 md:text-h3 lg:text-h2 font-bold">Discover More NFTs</h2>
+          <h2 className="text-h4 md:text-h3 lg:text-h2 font-bold">
+            Discover More NFTs
+          </h2>
           <p className="text-body mt-2 text-[#CCC]">Explore new trending NFTs</p>
         </div>
         <Link

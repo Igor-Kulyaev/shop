@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "name": "Animakid",
+    "username": "@animakid",
+    "banner": "/assets/hero/hero.png",
+    "avatar": "/assets/hero/avatar.png",
+    "wallet": "0x0e3...B79C",
+    "volume": "12.4 ETH",
+    "nftsSold": 602,
+    "followers": 3100,
+    "change": "+1.45%",
+    "bio": "The Internet’s Friendliest Designer Kid.",
+    "collections": [
+      {
+        "id": "coll-animakid-1",
+        "title": "Dreamy Dimensions",
+        "thumbnail": "/assets/nfts/nft1.png",
+        "floorPrice": "1.2 ETH",
+        "volume": "4.3 ETH"
+      },
+      {
+        "id": "coll-animakid-2",
+        "title": "Pixel Paradise",
+        "thumbnail": "/assets/nfts/nft2.png",
+        "floorPrice": "0.9 ETH",
+        "volume": "3.6 ETH"
+      }
+    ],
+    "links": {
+      "twitter": "https://twitter.com/animakid",
+      "instagram": "https://instagram.com/animakid",
+      "discord": "https://discord.com/invite/example",
+      "website": "https://animakid.io"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Jaydon Ekstrom",
+    "username": "@jaydon3d",
+    "banner": "/assets/hero/hero.png",
+    "avatar": "/assets/hero/avatar.png",
+    "wallet": "0x9B2...F11C",
+    "volume": "10.2 ETH",
+    "nftsSold": 510,
+    "followers": 2700,
+    "change": "+0.87%",
+    "bio": "3D Artist and NFT Creator focusing on abstract forms and vibrant motion.",
+    "collections": [
+      {
+        "id": "coll-jaydon-1",
+        "title": "Glass Souls",
+        "thumbnail": "/assets/nfts/nft3.png",
+        "floorPrice": "1.1 ETH",
+        "volume": "5.1 ETH"
+      },
+      {
+        "id": "coll-jaydon-2",
+        "title": "Digital Dreams",
+        "thumbnail": "/assets/nfts/nft4.png",
+        "floorPrice": "0.7 ETH",
+        "volume": "2.4 ETH"
+      }
+    ],
+    "links": {
+      "twitter": "https://twitter.com/jaydon3d",
+      "instagram": "https://instagram.com/jaydon3d",
+      "discord": "https://discord.com/invite/jaydon",
+      "website": "https://jaydon.art"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Ruben Carder",
+    "username": "@rubenio",
+    "banner": "/assets/hero/hero.png",
+    "avatar": "/assets/hero/avatar.png",
+    "wallet": "0x2E8...C5AA",
+    "volume": "9.8 ETH",
+    "nftsSold": 480,
+    "followers": 2100,
+    "change": "-0.22%",
+    "bio": "Digital surrealism and crypto art enthusiast blending the physical and virtual worlds.",
+    "collections": [
+      {
+        "id": "coll-ruben-1",
+        "title": "Synthetic Spirits",
+        "thumbnail": "/assets/nfts/nft5.png",
+        "floorPrice": "0.8 ETH",
+        "volume": "3.2 ETH"
+      },
+      {
+        "id": "coll-ruben-2",
+        "title": "Neural Waves",
+        "thumbnail": "/assets/nfts/nft6.png",
+        "floorPrice": "1.3 ETH",
+        "volume": "4.8 ETH"
+      }
+    ],
+    "links": {
+      "twitter": "https://twitter.com/rubencarder",
+      "instagram": "https://instagram.com/rubencarder",
+      "discord": "https://discord.com/invite/ruben",
+      "website": "https://ruben.io"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Leslie Fisher",
+    "username": "@lesliefx",
+    "banner": "/assets/hero/hero.png",
+    "avatar": "/assets/hero/avatar.png",
+    "wallet": "0x83C...A4E9",
+    "volume": "8.5 ETH",
+    "nftsSold": 392,
+    "followers": 1800,
+    "change": "+0.64%",
+    "bio": "Illustrator exploring generative art and geometric minimalism.",
+    "collections": [
+      {
+        "id": "coll-leslie-1",
+        "title": "Geometric Bloom",
+        "thumbnail": "/assets/nfts/nft7.png",
+        "floorPrice": "0.9 ETH",
+        "volume": "2.9 ETH"
+      },
+      {
+        "id": "coll-leslie-2",
+        "title": "Flora Code",
+        "thumbnail": "/assets/nfts/nft8.png",
+        "floorPrice": "0.6 ETH",
+        "volume": "2.1 ETH"
+      }
+    ],
+    "links": {
+      "twitter": "https://twitter.com/lesliefx",
+      "instagram": "https://instagram.com/lesliefx",
+      "discord": "https://discord.com/invite/leslie",
+      "website": "https://lesliefx.art"
+    }
+  }
+]

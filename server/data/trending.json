@@ -1,0 +1,35 @@
+[
+  {
+    "title": "DSGN Animals",
+    "creator": "MrFox",
+    "bigImage": "/assets/collection/dog.png",
+    "smallImages": [
+      "/assets/collection/cat.png",
+      "/assets/collection/bear.png"
+    ],
+    "count": "1025+",
+    "avatar": "/assets/hero/avatar.png"
+  },
+  {
+    "title": "Magic Mushrooms",
+    "creator": "Shroomie",
+    "bigImage": "/assets/collection/dog.png",
+    "smallImages": [
+      "/assets/collection/cat.png",
+      "/assets/collection/bear.png"
+    ],
+    "count": "1025+",
+    "avatar": "/assets/hero/avatar.png"
+  },
+  {
+    "title": "Disco Machines",
+    "creator": "BeKindRobot",
+    "bigImage": "/assets/collection/dog.png",
+    "smallImages": [
+      "/assets/collection/cat.png",
+      "/assets/collection/bear.png"
+    ],
+    "count": "1025+",
+    "avatar": "/assets/hero/avatar.png"
+  }
+]

@@ -2,12 +2,61 @@
 
 import Image from "next/image";
 import astronaut from "@/assets/collection/astronaut.png";
-import {InputWithButton} from "@/components/ui/InputWithButton";
-import {Input} from "@/components/ui/Input";
-import {Button} from "@/components/ui/Button";
+import { InputWithButton } from "@/components/ui/InputWithButton";
+import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
 import Envelope from "@/assets/icons/EnvelopeSimple.svg";
 
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
+import { useState } from "react";
+
+const schema = z.object({
+  email: z
+    .string()
+    .min(1, "Email is required")
+    .email("Enter a valid email address"),
+});
+
+type FormData = z.infer<typeof schema>;
+
+const subscribeEmail = async (data: FormData) => {
+  const res = await fetch("http://localhost:3100/api/subscribe", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error("Server error");
+  return res.json();
+};
+
 export const JoinOurWeeklyDigest = () => {
+  const [submitted, setSubmitted] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<FormData>({ resolver: zodResolver(schema) });
+
+  // Use React Query mutation instead of manual fetch
+  const { mutate, isPending } = useMutation({
+    mutationFn: subscribeEmail,
+    onSuccess: () => {
+      setSubmitted(true);
+      reset();
+      setTimeout(() => setSubmitted(false), 3000);
+    },
+    onError: (error) => {
+      console.error("Subscription failed:", error);
+    },
+  });
+
+  const onSubmit = (data: FormData) => mutate(data);
+
   return (
     <section
       className="
@@ -37,23 +86,57 @@ export const JoinOurWeeklyDigest = () => {
           Get exclusive promotions & updates straight to your inbox.
         </p>
 
-        <div className="hidden lg:block">
+        {/* Desktop version */}
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="hidden lg:block max-w-md"
+        >
           <InputWithButton
             type="email"
             placeholder="Enter your email here"
-            onButtonClick={() => console.log("Subscribed!")}
-            className="max-w-md"
+            className={`max-w-md ${errors.email ? "border border-red-500" : ""}`}
+            {...register("email")}
+            onButtonClick={handleSubmit(onSubmit)}
+            disabled={isPending}
           />
-        </div>
+          {errors.email && (
+            <p className="text-red-400 text-sm mt-2">
+              {errors.email.message}
+            </p>
+          )}
+          {submitted && (
+            <p className="text-green-400 text-sm mt-2">
+              ✅ Thanks! You’re subscribed.
+            </p>
+          )}
+        </form>
 
-        <div className="flex flex-col gap-3 w-full lg:hidden">
+        {/* Mobile version */}
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="flex flex-col gap-3 w-full lg:hidden"
+        >
           <Input
             type="email"
             placeholder="Enter your email here"
             variant="light"
-            className="w-full"
+            className={`w-full ${errors.email ? "border border-red-500" : ""}`}
+            {...register("email")}
+            disabled={isPending}
           />
+          {errors.email && (
+            <p className="text-red-400 text-sm text-left">
+              {errors.email.message}
+            </p>
+          )}
+          {submitted && (
+            <p className="text-green-400 text-sm text-left">
+              ✅ Thanks! You’re subscribed.
+            </p>
+          )}
           <Button
+            type="submit"
+            disabled={isPending}
             className="
               w-full
               bg-[#A259FF]
@@ -61,15 +144,14 @@ export const JoinOurWeeklyDigest = () => {
               text-white font-semibold rounded-full py-3
               transition
             "
-            text="Subscribe"
+            text={isPending ? "Sending..." : "Subscribe"}
             variant="tertiary"
             filled
             icon={<Envelope />}
-            onClick={() => console.log("Subscribed!")}
           >
             Subscribe
           </Button>
-        </div>
+        </form>
       </div>
     </section>
   );

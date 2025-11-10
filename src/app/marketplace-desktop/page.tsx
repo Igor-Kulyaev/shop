@@ -1,122 +1,63 @@
-import BrowseMarketplace from "@/components/collection/BrowseMarketplace";
-import {NftCard} from "@/components/collection/NFTCard";
-import nft1 from "@/assets/collection/dog.png";
-import nft2 from "@/assets/collection/dog.png";
-import nft3 from "@/assets/collection/dog.png";
-import avatar from "@/assets/hero/avatar.png";
+"use client";
 
-const nfts = [
-  {
-    title: "Distant Galaxy",
-    creator: "MoonDancer",
-    price: "1.63 ETH",
-    highestBid: "0.33 wETH",
-    image: nft1,
-    avatar: avatar,
-  },
-  {
-    title: "Life On Edena",
-    creator: "NebulaKid",
-    price: "1.48 ETH",
-    highestBid: "0.28 wETH",
-    image: nft2,
-    avatar: avatar,
-  },
-  {
-    title: "Astrofiction",
-    creator: "SpaceOne",
-    price: "1.85 ETH",
-    highestBid: "0.40 wETH",
-    image: nft3,
-    avatar: avatar,
-  },
-  {
-    title: "Ocean Eyes",
-    creator: "DeepBlue",
-    price: "2.10 ETH",
-    highestBid: "0.45 wETH",
-    image: nft1,
-    avatar: avatar,
-  },
-  {
-    title: "Distant Galaxy",
-    creator: "MoonDancer",
-    price: "1.63 ETH",
-    highestBid: "0.33 wETH",
-    image: nft1,
-    avatar: avatar,
-  },
-  {
-    title: "Life On Edena",
-    creator: "NebulaKid",
-    price: "1.48 ETH",
-    highestBid: "0.28 wETH",
-    image: nft2,
-    avatar: avatar,
-  },
-  {
-    title: "Astrofiction",
-    creator: "SpaceOne",
-    price: "1.85 ETH",
-    highestBid: "0.40 wETH",
-    image: nft3,
-    avatar: avatar,
-  },
-  {
-    title: "Ocean Eyes",
-    creator: "DeepBlue",
-    price: "2.10 ETH",
-    highestBid: "0.45 wETH",
-    image: nft1,
-    avatar: avatar,
-  },
-  {
-    title: "Distant Galaxy",
-    creator: "MoonDancer",
-    price: "1.63 ETH",
-    highestBid: "0.33 wETH",
-    image: nft1,
-    avatar: avatar,
-  },
-  {
-    title: "Life On Edena",
-    creator: "NebulaKid",
-    price: "1.48 ETH",
-    highestBid: "0.28 wETH",
-    image: nft2,
-    avatar: avatar,
-  },
-  {
-    title: "Astrofiction",
-    creator: "SpaceOne",
-    price: "1.85 ETH",
-    highestBid: "0.40 wETH",
-    image: nft3,
-    avatar: avatar,
-  },
-  {
-    title: "Ocean Eyes",
-    creator: "DeepBlue",
-    price: "2.10 ETH",
-    highestBid: "0.45 wETH",
-    image: nft1,
-    avatar: avatar,
-  },
-];
+import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import BrowseMarketplace from "@/components/collection/BrowseMarketplace";
+import { NftCard } from "@/components/collection/NFTCard";
 
 export default function MarketplaceDesktop() {
+  const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState(search);
+  const [tab, setTab] = useState("nfts"); // "nfts" | "collections"
+
+  // Debounce search input (400ms)
+  useEffect(() => {
+    const handler = setTimeout(() => setDebouncedSearch(search), 400);
+    return () => clearTimeout(handler);
+  }, [search]);
+
+  const { data = [], isLoading } = useQuery({
+    queryKey: ["nfts", debouncedSearch, tab],
+    queryFn: async () => {
+      const res = await fetch(
+        `http://localhost:3100/api/nfts?search=${encodeURIComponent(
+          debouncedSearch
+        )}&type=${tab}`
+      );
+      if (!res.ok) throw new Error("Failed to fetch NFTs");
+      return res.json();
+    },
+  });
+
   return (
     <main className="bg-[#2B2B2B] text-white min-h-screen pb-16">
-      <BrowseMarketplace />
+      <BrowseMarketplace search={search} setSearch={setSearch} />
 
-      {/* Stats */}
+      {/* Tabs */}
       <div className="flex justify-center gap-6 border-b border-[#3B3B3B] py-4 text-[#858584] text-lg">
-        <button className="text-white border-b-2 border-[#A259FF] pb-2 cursor-pointer">
+        <button
+          className={`pb-2 cursor-pointer ${
+            tab === "nfts"
+              ? "text-white border-b-2 border-[#A259FF]"
+              : "hover:text-white"
+          }`}
+          onClick={() => setTab("nfts")}
+        >
           NFTs
         </button>
-        <button className="hover:text-white transition cursor-pointer">Collections</button>
+        <button
+          className={`pb-2 cursor-pointer ${
+            tab === "collections"
+              ? "text-white border-b-2 border-[#A259FF]"
+              : "hover:text-white"
+          }`}
+          onClick={() => setTab("collections")}
+        >
+          Collections
+        </button>
       </div>
 
+      {/* Content */}
       <div
         className="
           max-w-[1280px] mx-auto px-6 md:px-12 lg:px-24
@@ -126,9 +67,15 @@ export default function MarketplaceDesktop() {
           no-scrollbar
         "
       >
-        {nfts.map((nft, index) => (
-          <NftCard key={index} nft={nft} size="sm" />
-        ))}
+        {isLoading ? (
+          <p>Loading...</p>
+        ) : data.length > 0 ? (
+          data.map((nft, i) => <NftCard key={i} nft={nft} size="sm" />)
+        ) : (
+          <p className="col-span-full text-center text-gray-400">
+            No {tab === "nfts" ? "NFTs" : "collections"} found
+          </p>
+        )}
       </div>
     </main>
   );
