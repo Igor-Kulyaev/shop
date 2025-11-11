@@ -15,11 +15,6 @@ import avatarImg from "@/assets/hero/avatar.png";
 export default function ArtistPage() {
   const { data: artist, isLoading, error } = useArtistQuery("Animakid");
 
-  if (isLoading)
-    return <p className="text-white text-center mt-20">Loading artist...</p>;
-  if (error)
-    return <p className="text-red-500 text-center mt-20">Failed to load artist.</p>;
-
   const bannerSrc = artist?.banner || bannerImg;
   const avatarSrc = artist?.avatar || avatarImg;
 
