@@ -37,7 +37,6 @@ export const MagicMushrooms = () => {
           src={nft.image}
           alt={nft.title}
           fill
-          priority
           className="object-cover"
         />
 

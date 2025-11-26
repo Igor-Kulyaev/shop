@@ -75,6 +75,7 @@ export const Hero = () => {
               width={550}
               height={400}
               className="w-full h-auto object-cover"
+              priority
             />
             <div className="p-4 flex flex-col gap-2">
               <h3 className="font-semibold text-h6">Space Walking</h3>
@@ -85,6 +86,7 @@ export const Hero = () => {
                   width={24}
                   height={24}
                   className="rounded-full"
+                  priority
                 />
                 <span className="text-body text-[#CCC]">{name}</span>
               </div>
